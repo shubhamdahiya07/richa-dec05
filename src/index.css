@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fbf8f3;
+    color: #181715;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #fbf8f3;
+    color: #181715;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #f3d88c;
+    color: #181715;
+  }
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 23, 21, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 23, 21, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.letter-paper {
+  background-color: #ffffff;
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(24, 23, 21, 0.035) 32px);
+  background-size: 100% 32px;
+}
+
+@keyframes gentleFlicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06, 0.94) translateY(-1px);
+    opacity: 0.88;
+  }
+}
+
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: gentleFlicker 1.2s infinite ease-in-out;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.65;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.smoke-wisp {
+  animation: smokeRise 1.7s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 40s linear infinite;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
